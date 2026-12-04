@@ -2,5 +2,7 @@
   "telegram_token": "123456789:YOUR_BOTFATHER_TOKEN",
   "api_base_url": "https://your-provider.example.com/v1",
   "api_key": "sk-YOUR_API_KEY",
-  "model": "your-model-name"
+  "model": "your-model-name",
+  "reply_delay_seconds": 2,
+  "allowed_chat_ids": []
 }

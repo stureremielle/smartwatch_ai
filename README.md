@@ -32,13 +32,42 @@ Create the bot with [@BotFather](https://t.me/BotFather) and put its token in
 commit it.
 
 Run the echo test: send the bot any message from the phone, and the reply should
-appear on the watch. Then move on to the real bot (menu, chunked answers,
-predictive answers, knowledge profiles).
+appear on the watch. Then run the real bot:
+
+```sh
+python bot.py
+```
+
+## Using the bot from the wrist
+
+Set these canned replies in Gadgetbridge (Device → Calls and notifications →
+Replies → Update on device). Ten slots is enough — just the digits:
+
+`0` `1` `2` `3` `4` `5` `6` `7` `8` `9`
+
+`1`–`9` pick a numbered menu option, `0` sends the draft (SEND/GO).
+
+Flow:
+
+- `1` in the empty-draft menu asks the model for 9 word-continuations; pick one
+  with a digit to add it. Repeat until the question is complete.
+- `0` sends the draft to the model; the answer comes back to the wrist.
+- After an answer: `1` more detail, `2` simpler, `3` new question, `4` profile.
+- Menu option `3` (clear) empties the draft.
+
+Typing from the phone still works: `GO`/`send`, `NEW`/`clear`, `profile`, any
+text. Text with 5+ words or ending in `?` is answered immediately.
+
+## Important
+
+Gadgetbridge by default does not forward notifications while the phone screen
+is on. When testing from the phone, lock it right after sending, or enable the
+per-app "send when screen is on" override for Telegram.
 
 ## Roadmap
 
 - [x] Echo test
-- [ ] Command menu via Telegram inline keyboards
-- [ ] Chunk replies to fit watch notification limits
-- [ ] Predictive/follow-up suggestions
-- [ ] Personal knowledge profiles
+- [x] Menu-driven bot: digits navigate dynamic menus
+- [x] Chunked drafting with `GO` to send
+- [x] Predictive continuations (9 options, model-generated)
+- [x] Knowledge profiles (general / coding / fitness / food)
